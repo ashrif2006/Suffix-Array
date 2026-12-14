@@ -13,16 +13,16 @@ struct Suffix
 class SuffixArray
 {
 private:
-    char* text;
-    int n;
+    char *text;
+    int n; // length of the input string
 
-    int* rank;
-    int* nextRank;
+    int *rank; // current rank for each suffix rank[i] = rank of suffix starting at index i
+    int *nextRank;
 
-    Suffix* suffixes;
-    Suffix* temp;
+    Suffix *suffixes; // array containing the all suffixes .
+    Suffix *temp;     // temporary array used for sorting in merge sort.
 
-    int classes;
+    int classes; // # of unique ranks in the current iteration. when classes == n,it's done.
 
     void initializeRanks()
     {
@@ -33,7 +33,7 @@ private:
 
         classes = 0;
 
-        bool seen[257] = { false };
+        bool seen[257] = {false};
 
         for (int i = 0; i < n; i++)
         {
@@ -130,7 +130,7 @@ private:
             }
         }
 
-        int* swapRank = rank;
+        int *swapRank = rank;
         rank = nextRank;
         nextRank = swapRank;
     }
@@ -189,9 +189,9 @@ private:
         cout << "\n";
     }
 
-    int* buildSuffixArray()
+    int *buildSuffixArray()
     {
-        int* sa = new int[n];
+        int *sa = new int[n];
 
         for (int i = 0; i < n; i++)
             sa[rank[i]] = i;
@@ -199,7 +199,7 @@ private:
         return sa;
     }
 
-    void printSuffixArray(int* sa)
+    void printSuffixArray(int *sa)
     {
         cout << "\nFinal Suffix Array:\n";
 
@@ -210,7 +210,7 @@ private:
     }
 
 public:
-    SuffixArray(char* input)
+    SuffixArray(char *input)
     {
         n = strlen(input);
 
@@ -249,7 +249,7 @@ public:
             iteration++;
         }
 
-        int* sa = buildSuffixArray();
+        int *sa = buildSuffixArray();
 
         printSuffixArray(sa);
     }
